@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="CurrentSession" src="project://database/Assets/Blocks/CommonSession/UI/CurrentSession.uxml?fileID=9197481963319205126&amp;guid=6a55f10912d74d3449f68f82c91df9d2&amp;type=3#CurrentSession"/>
+    <ui:Template name="SessionBrowser" src="project://database/Assets/Blocks/MultiplayerSession/UI/SessionBrowser.uxml?fileID=9197481963319205126&amp;guid=f67ff1032230bd044bd68df85daae0ad&amp;type=3#SessionBrowser"/>
+    <ui:Instance template="SessionBrowser" style="width: 465px; align-self: stretch; align-items: auto; justify-content: space-between;"/>
+    <ui:Instance template="CurrentSession" style="width: 459px; flex-direction: column;"/>
+</ui:UXML>

@@ -20,7 +20,7 @@ public class SessionManagementScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        lobbycodeui.text = "penis";
     }
 
     // Update is called once per frame
@@ -28,7 +28,7 @@ public class SessionManagementScript : MonoBehaviour
     {
         if ( session != null && session.PlayerCount == 2)
         {
-            GoToNormal();
+            normal.SetActive(false);
         }
     }
 
@@ -50,15 +50,21 @@ public class SessionManagementScript : MonoBehaviour
     //I also dont really know how this async stuff works (seems to work a little bit like Coroutines) ... gonna be funny
     async Task StartSessionAsHost()
     {
+        Debug.Log("wanttocreatesession");
         if (lobbynameui.text != "" && session == null)
         {
+            Debug.Log("Creatingsession");
             var options = new SessionOptions
             {
               MaxPlayers = 2,
               Name = lobbynameui.text
-            }.WithRelayNetwork(); // or WithDistributedAuthorityNetwork() to use Distributed Authority instead of Relay
-            session = await MultiplayerService.Instance.CreateSessionAsync(options);
-            lobbycodeui.text = session.Code;
+            }; // or WithDistributedAuthorityNetwork() to use Distributed Authority instead of Relay
+            Debug.Log("Im Here");
+            session = await MultiplayerService.Instance.CreateOrJoinSessionAsync(lobbynameui.text, options);
+            Debug.Log("No longer here");
+            //lobbycodeui.text = session.Code;
+            GoToNormal();
+            Debug.Log("Created Session");
         }
     }
     //from here on i still use some stuff from the website but couldnt copy paste them anymore
@@ -68,5 +74,16 @@ public class SessionManagementScript : MonoBehaviour
         {
             session = await MultiplayerService.Instance.JoinSessionByCodeAsync(lobbycodeui.text);
         }
+    }
+
+
+    //have to make functions calling the tasks?
+    public void JoinSession()
+    {
+        FindSessionToJoin();
+    }
+    public void CreateSession()
+    {
+        StartSessionAsHost();
     }
 }
