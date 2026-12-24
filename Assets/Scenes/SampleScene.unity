@@ -1315,12 +1315,12 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   Handpositions:
-  - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: 0}
+  - {x: -6, y: -4.5, z: 0}
+  - {x: -5, y: -4.5, z: 0}
+  - {x: -4, y: -4.5, z: 0}
+  - {x: -3, y: -4.5, z: 0}
+  - {x: -2, y: -4.5, z: 0}
+  - {x: -1, y: -4.5, z: 0}
   CardObject: {fileID: 0}
   ObjectsInPlay:
   - {fileID: 0}
@@ -4867,7 +4867,7 @@ Transform:
   m_GameObject: {fileID: 2087534507}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.56, y: -4.07, z: 0}
+  m_LocalPosition: {x: -6.07, y: -4.4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4950,7 +4950,7 @@ MonoBehaviour:
   nameui: {fileID: 0}
   effectui: {fileID: 0}
   image: {fileID: 0}
-  speed: 0
+  speed: 1
   player: {fileID: 0}
 --- !u!61 &2087534511
 BoxCollider2D:

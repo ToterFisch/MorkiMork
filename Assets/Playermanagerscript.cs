@@ -19,6 +19,7 @@ public class Playermanagerscript : MonoBehaviour
     public List<Card> CardsInPlay = new List<Card>();
     public GameObject[] ObjectsInPlay = new GameObject[3];
     public Vector3[] PositionsInPlay = new Vector3[3];
+     
     //public Ray ray;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,6 +31,20 @@ public class Playermanagerscript : MonoBehaviour
     void Update()
     {
         WhatsThere();
+        if (Input.GetMouseButtonDown(0))
+        {
+            if (chosen != null)
+            {
+                chosen.GetComponent<CardScript>().MouseClicked(true);
+            }
+        }
+        else if (Input.GetMouseButtonUp(0))
+        {
+            if (chosen!= null)
+            {
+                chosen.GetComponent<CardScript>().MouseClicked(false);
+            }
+        }
     }
     public void WhatsThere()
     {
@@ -66,12 +81,28 @@ public class Playermanagerscript : MonoBehaviour
         
         
     }
+    public void Draw()
+    {
+        if (Deck.Count > 0)
+        {
+            Handcards.Add(Deck[Deck.Count-1]);
+            Deck.Remove(Deck[Deck.Count-1]);
+            ClearHand();
+            FillHand();         //now i ask myself, is this the best way to do this or should i make a function calling these functions
+            SortHand();
+        }
+        else
+        {
+            //will follow soon
+        }
+    }
     public void FillHand()
     {
         for (int i = 0; i< Handcards.Count; i++)
         {
             HandObjects[i] = Instantiate(CardObject,Vector3.zero,Quaternion.Euler(0,0,0));
-            //following as soon as i have a script for the cardobject
+            CardScript script = HandObjects[i].GetComponent<CardScript>();
+            script.das = Handcards[i];
         }
     }
     public void SortHand()
@@ -80,6 +111,8 @@ public class Playermanagerscript : MonoBehaviour
         {
             if (HandObjects[i] != null)
             {
+                
+                StopCoroutine(HandObjects[i].GetComponent<CardScript>().GoTo(new Vector3(HandObjects[i].transform.position.x,HandObjects[i].transform.position.y+1,HandObjects[i].transform.position.z)));
                 StartCoroutine(HandObjects[i].GetComponent<CardScript>().GoTo(Handpositions[i]));
             }
         }

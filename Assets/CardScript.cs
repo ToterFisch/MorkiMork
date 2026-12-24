@@ -17,7 +17,10 @@ public class CardScript : MonoBehaviour
     public TMP_Text effectui;
     public SpriteRenderer image;
     public float speed;
+    public GameObject trash;
     public Playermanagerscript player;
+    public GameObject touching;
+    public bool pickedup;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,7 +31,11 @@ public class CardScript : MonoBehaviour
     void Update()
     {
         
-
+        if (pickedup)
+        {
+            Vector3 mousepos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            this.transform.position = new Vector3(mousepos.x,mousepos.y,this.transform.position.z);
+        }
     }
     /*public void OnMouseOver()
     {
@@ -41,12 +48,16 @@ public class CardScript : MonoBehaviour
             
         }                                                                  but i can still use some of this code
     }*/
+    
     public void Inspect(bool what)
     {
+        Debug.Log("inspectingcalled");
         if (what)
         {
+            Debug.Log("askingforhand");
             if (player.IsOnHand(this.gameObject))
             {
+                Debug.Log("IsonHand");
                 InspectOnHand(true);                                        
             }
             else if (player.IsInPlay(this.gameObject) > -1)
@@ -67,6 +78,24 @@ public class CardScript : MonoBehaviour
         }
         
     }
+    public void MouseClicked(bool what)
+    {
+        if (what)
+        {
+            if (player.IsOnHand(this.gameObject))
+            {
+                pickedup = true;
+            }
+        }
+        else
+        {
+            if (player.IsOnHand(this.gameObject))
+            {
+                pickedup = false;
+                player.SortHand();
+            }
+        }
+    }
     public void InspectOnHand(bool what)
     {
         if (what)
@@ -78,7 +107,7 @@ public class CardScript : MonoBehaviour
         }
         else
         {
-            StartCoroutine(GoTo(new Vector3(this.transform.position.x,this.transform.position.y+1,this.transform.position.z)));
+            
             player.SortHand();
             player.chosen = null;
         }
@@ -106,11 +135,24 @@ public class CardScript : MonoBehaviour
     }
     public IEnumerator GoTo(Vector3 where)
     {
+        float timer = 0;
+        if (player.chosen != this.gameObject){speed = 10;}
+        else{speed=5;}
+        Debug.Log("GoTo IsCalled");
         while (transform.position != where)
         {
             this.transform.position = Vector3.MoveTowards(transform.position,where, Time.deltaTime *speed);
             yield return new WaitForEndOfFrame();
+            if (timer < 2)
+            {
+                timer += Time.deltaTime;
+            }
+            else
+            {
+                yield break;
+            }
         }
-        
+        Debug.Log("outofwhile");
+        yield break;
     }
 }
