@@ -12,14 +12,22 @@ public class MichasNetzwerkScript : NetworkBehaviour
 {
     public int player1live;
     public int player2live;
+    public Card[] player1cards;
+    public Card[] player2cards;
     public GameObject uistuff;
     public bool first;
+    public int which;
+    public Playermanagerscript player;
+    public MainManagerScript manager;
+    public Vector3[] enemypos = new Vector3[3];
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         player1live = 10;
         player2live = 10;
         first  = true;
+        player = GameObject.Find("Playermanager").GetComponent<Playermanagerscript>();
     }
 
     // Update is called once per frame
@@ -32,14 +40,59 @@ public class MichasNetzwerkScript : NetworkBehaviour
                 first = false; 
                 uistuff.SetActive(false);
             }
+            if (IsHost)
+            {
+                which = 1;
+            }
+            if (IsClient)
+            {
+                which = 2;
+            }
+        }
+        if (which == 1)
+        {
+            for(int i = 0; i < 3; i++)
+            {
+                if (player.CardsInPlay[i] != player1cards[i])
+                {
+                    HostPlayedRPC(player.CardsInPlay[i].name,i);
+                    player1cards[i] = player.CardsInPlay[i];
+                }
+            }
+            
         }
         
+    }
+    public void PlayedCard(Card played,int where)
+    {
+        if (IsClient)
+        {
+            player1cards[where] = played;
+            GameObject obj = Instantiate(player.CardObject,new Vector3(0,7,0), Quaternion.Euler(0,0,0));
+            CardScript script = obj.GetComponent<CardScript>();
+            script.GoTo(enemypos[where]);
+            script.das = played;
+        }
         
+    }
+    
+    [Rpc(SendTo.Everyone)]
+    public void HostPlayedRPC(string name,int where)
+    {
+        Card newinplay = manager.allcards[name];
+        if (IsClient)
+        {
+            if (newinplay.kind == "Creature")
+            {
+                PlayedCard(newinplay,where);
+            } 
+        }
     }
     [Rpc(SendTo.Everyone)]
     public void SendLivesRPC(int player1live, int player2live)
     {
         Debug.Log(player1live);
     }
+    
 
 }

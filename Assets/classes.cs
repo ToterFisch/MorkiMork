@@ -37,3 +37,5 @@ public class Card
         this.kind = kind;
     }
 }
+
+
