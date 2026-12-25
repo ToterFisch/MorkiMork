@@ -12,8 +12,8 @@ public class MichasNetzwerkScript : NetworkBehaviour
 {
     public int player1live;
     public int player2live;
-    public Card[] player1cards;
-    public Card[] player2cards;
+    public Card[] player1cards = new Card[3];
+    public Card[] player2cards = new Card[3];
     public GameObject uistuff;
     public bool first;
     public int which;
@@ -24,6 +24,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        manager = GameObject.Find("Manager").GetComponent<MainManagerScript>();
         player1live = 10;
         player2live = 10;
         first  = true;
@@ -55,6 +56,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
             {
                 if (player.CardsInPlay[i] != player1cards[i])
                 {
+                    Debug.Log("callingrpc");
                     HostPlayedRPC(player.CardsInPlay[i].name,i);
                     player1cards[i] = player.CardsInPlay[i];
                 }
@@ -79,9 +81,11 @@ public class MichasNetzwerkScript : NetworkBehaviour
     [Rpc(SendTo.Everyone)]
     public void HostPlayedRPC(string name,int where)
     {
-        Card newinplay = manager.allcards[name];
+        
+        Card newinplay = manager.allcardsdic[name];
         if (IsClient)
         {
+            Debug.Log("calledrpc");
             if (newinplay.kind == "Creature")
             {
                 PlayedCard(newinplay,where);

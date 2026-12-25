@@ -210,13 +210,13 @@ public class CardScript : MonoBehaviour
     }
     public void Collision (GameObject hit, bool what)
     {
-        Debug.Log("CollisionCalled");
+        //Debug.Log("CollisionCalled");
         if (what)
         {
             if (hit.transform.CompareTag("Pos")&&pickedup)
             {
-                Debug.Log("GoingToIf");
-                Debug.Log((das.kind == "Creature").ToString() + (player.actions > 0).ToString() + (player.mana > das.life).ToString() + (player.ObjectsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)] == null).ToString());
+                //Debug.Log("GoingToIf");
+                //Debug.Log((das.kind == "Creature").ToString() + (player.actions > 0).ToString() + (player.mana > das.life).ToString() + (player.ObjectsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)] == null).ToString());
                 //remember where to summon creature
                 if (das.kind == "Creature" && player.actions > 0 && player.mana > das.life && player.ObjectsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)]==null)
                 {

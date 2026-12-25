@@ -10,14 +10,16 @@ using System.Threading.Tasks;
 using Unity.Netcode;
 public class MainManagerScript : NetworkBehaviour
 {
-    [System.Serialize]
-    public Dictionary<string,Card> allcards = new Dictionary<string,Card>();
-
+    public Dictionary<string,Card> allcardsdic = new Dictionary<string,Card>();
+    public List<Card> allcards = new List<Card>();
 
 
     public void Start()
     {
-        
+        foreach(Card card in allcards)
+        {
+            allcardsdic.Add(card.name,card);
+        }
     }
 
 
