@@ -15,28 +15,36 @@ public class CardScript : MonoBehaviour
     public TMP_Text strengthui;
     public TMP_Text nameui;
     public TMP_Text effectui;
+    public TMP_Text kindui;
     public SpriteRenderer image;
     public float speed;
     public GameObject trash;
     public Playermanagerscript player;
     public GameObject touching;
     public bool pickedup;
+    public int playedto;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         player = GameObject.Find("Playermanager").GetComponent<Playermanagerscript>();
+        image = this.gameObject.GetComponent<SpriteRenderer>();
+        playedto = -1;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        //for dragging the card around
         if (pickedup)
         {
             Vector3 mousepos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             this.transform.position = new Vector3(mousepos.x,mousepos.y,this.transform.position.z);
         }
+        UpdateUI();
     }
+
+
+
     /*public void OnMouseOver()
     {
         if (player.IsOnHand(this.gameObject))
@@ -48,7 +56,10 @@ public class CardScript : MonoBehaviour
             
         }                                                                  but i can still use some of this code
     }*/
-    
+
+
+
+    //called when the mouse enters or leaves the object
     public void Inspect(bool what)
     {
         Debug.Log("inspectingcalled");
@@ -78,7 +89,8 @@ public class CardScript : MonoBehaviour
         }
         
     }
-    public void MouseClicked(bool what)
+    //called if the mouse is over this card and clicked or stops clicking
+    public void LeftClicked(bool what)
     {
         if (what)
         {
@@ -91,11 +103,33 @@ public class CardScript : MonoBehaviour
         {
             if (player.IsOnHand(this.gameObject))
             {
-                pickedup = false;
-                player.SortHand();
+                if (playedto == -1)
+                {
+                    //the card returns to the hand
+                    pickedup = false;
+                    player.SortHand();
+                }
+                else
+                {
+                    //the creature is summoned
+                    SummonCreature();
+                }
+                
             }
+            
         }
     }
+    public void SummonCreature()
+    {
+        player.CardsInPlay[playedto] = das;
+        player.ObjectsInPlay[playedto] = this.gameObject;
+        player.Handcards.Remove(das);
+        player.HandObjects.Remove(this.gameObject);
+        this.transform.position = player.PositionsInPlay[playedto].transform.position;
+        player.mana -= das.life;
+        player.actions --;
+    }
+    //if the card is inspected and on hand
     public void InspectOnHand(bool what)
     {
         if (what)
@@ -112,6 +146,7 @@ public class CardScript : MonoBehaviour
             player.chosen = null;
         }
     }
+    //if the card is inspected and in play
     public void InspectInPlay(bool what)
     {
         if (what)
@@ -125,6 +160,7 @@ public class CardScript : MonoBehaviour
             player.chosen = null;
         }
     }
+    //updates the ui technically only necessary once
     public void UpdateUI()
     {
         lifeui.text = das.life.ToString();
@@ -132,7 +168,9 @@ public class CardScript : MonoBehaviour
         nameui.text = das.name;
         effectui.text = das.effecttext;
         image.sprite = das.image;
+        kindui.text = das.kind;
     }
+    //moves the card to target position
     public IEnumerator GoTo(Vector3 where)
     {
         float timer = 0;
@@ -154,5 +192,39 @@ public class CardScript : MonoBehaviour
         }
         Debug.Log("outofwhile");
         yield break;
+    }
+    public void OnTriggerEnter2D(Collider2D collision)
+    {
+        Collision(collision.gameObject,true);
+    }
+    public void OnTriggerExit2D(Collider2D collision)
+    {
+        Collision(collision.gameObject,false);
+    }
+    public void Collision (GameObject hit, bool what)
+    {
+        if (what)
+        {
+            if (hit.transform.CompareTag("Pos"))
+            {
+                //remember where to summon creature
+                if (das.kind == "Creature" && player.actions > 0 && player.mana > das.life && player.CardsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)] == null)
+                {
+                    playedto = System.Array.IndexOf(player.PositionsInPlay,hit);
+                }
+            }
+        }
+        else
+        {
+            if (hit.transform.CompareTag("Pos"))
+            {
+                //remember where to summon creature
+                if (das.kind == "Creature" && player.actions > 0 && player.mana > das.life && player.CardsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)] == null)
+                {
+                    playedto = -1;
+                }
+            }
+        }
+        
     }
 }

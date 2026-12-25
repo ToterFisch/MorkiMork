@@ -10,42 +10,55 @@ using System.Threading.Tasks;
 using Unity.Netcode;
 public class Playermanagerscript : MonoBehaviour
 {
+    public int mana;
+    public int life;
+    public int actions;
     public GameObject chosen;
     public List<Card> Deck = new List<Card>();
+    
+    public GameObject dreck;
     public List<Card> Handcards = new List<Card>();                 //why the hell did i start naming my variables with capital letters
-    public GameObject[] HandObjects = new GameObject[6];
+    public List<GameObject> HandObjects = new List<GameObject>();
     public Vector3[] Handpositions = new Vector3[6];
     public GameObject CardObject;
-    public List<Card> CardsInPlay = new List<Card>();
+    public Card[] CardsInPlay = new Card[3];
     public GameObject[] ObjectsInPlay = new GameObject[3];
-    public Vector3[] PositionsInPlay = new Vector3[3];
-     
+    public GameObject[] PositionsInPlay = new GameObject[3];
+    public bool drawing;
     //public Ray ray;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        drawing  = false;
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (Handcards.Count < 6)
+        {
+            Draw();
+        }
+        //checking if hovering over something
         WhatsThere();
+        //checking for mouse input
         if (Input.GetMouseButtonDown(0))
         {
             if (chosen != null)
             {
-                chosen.GetComponent<CardScript>().MouseClicked(true);
+                chosen.GetComponent<CardScript>().LeftClicked(true);
             }
         }
         else if (Input.GetMouseButtonUp(0))
         {
             if (chosen!= null)
             {
-                chosen.GetComponent<CardScript>().MouseClicked(false);
+                chosen.GetComponent<CardScript>().LeftClicked(false);
             }
         }
     }
+    //casts a ray and sends the corresponding object that its hovered over
+    //right now would break if its not a card the mouse is hovering over.
     public void WhatsThere()
     {
         /*copy pasted from https://gamedevbeginner.com/raycasts-in-unity-made-easy/    and modified   and fucking wrong because for 3d
@@ -59,7 +72,7 @@ public class Playermanagerscript : MonoBehaviour
         if (hit)
         {
 
-            Debug.Log("CardHit");
+            
             if (chosen==null){
                 chosen = hit.transform.gameObject;
                 chosen.GetComponent<CardScript>().Inspect(true);
@@ -81,42 +94,65 @@ public class Playermanagerscript : MonoBehaviour
         
         
     }
+    //for drawing
     public void Draw()
     {
+        
         if (Deck.Count > 0)
         {
+            
+            GameObject newcard = Instantiate(CardObject,dreck.transform.position,dreck.transform.rotation);
+            Debug.Log("CallingGoTo"+newcard.GetComponent<CardScript>());
+            CardScript script =newcard.GetComponent<CardScript>();
             Handcards.Add(Deck[Deck.Count-1]);
+            script.das = Deck[Deck.Count-1];
             Deck.Remove(Deck[Deck.Count-1]);
-            ClearHand();
-            FillHand();         //now i ask myself, is this the best way to do this or should i make a function calling these functions
+            HandObjects.Add(newcard);
+           
             SortHand();
         }
         else
         {
             //will follow soon
         }
+        
     }
+    /*public IEnumerator WaitAfterDraw(GameObject card)             stupid idea why am i so stupid
+    {
+        while (card.transform.position != Handpositions[3])
+        {
+            Debug.Log("inwhile");
+            yield return new WaitForEndOfFrame();
+        }
+        ClearHand();
+        FillHand();         //now i ask myself, is this the best way to do this or should i make a function calling these functions
+        SortHand();
+        drawing = false;
+    }*/
+    //makes a CardObject for every card in hand
     public void FillHand()
     {
         for (int i = 0; i< Handcards.Count; i++)
         {
-            HandObjects[i] = Instantiate(CardObject,Vector3.zero,Quaternion.Euler(0,0,0));
+            HandObjects[i] = Instantiate(CardObject,Handpositions[i],Quaternion.Euler(0,0,0));
             CardScript script = HandObjects[i].GetComponent<CardScript>();
             script.das = Handcards[i];
         }
     }
+    //sorts card objects on the card positions
     public void SortHand()
     {
-        for (int i = 0; i<6; i++)
+        for (int i = 0; i<HandObjects.Count; i++)
         {
             if (HandObjects[i] != null)
             {
                 
-                StopCoroutine(HandObjects[i].GetComponent<CardScript>().GoTo(new Vector3(HandObjects[i].transform.position.x,HandObjects[i].transform.position.y+1,HandObjects[i].transform.position.z)));
+                //StopCoroutine(HandObjects[i].GetComponent<CardScript>().GoTo(new Vector3(HandObjects[i].transform.position.x,HandObjects[i].transform.position.y+1,HandObjects[i].transform.position.z)));
                 StartCoroutine(HandObjects[i].GetComponent<CardScript>().GoTo(Handpositions[i]));
             }
         }
     }
+    //deletes all card objects
     public void ClearHand()
     {
         for(int i = 0; i<6;i++)
@@ -150,5 +186,20 @@ public class Playermanagerscript : MonoBehaviour
         }
         return -1;
     }
-    
+    //since lists dont seem to have an equivalent to .IndexOf() 
+    //i like just realized i dont even need this
+    //okay how fucking stupid am i
+    //its embarassing that i just didnt get how to use IndexOf() 
+    public int IndexVonObject(GameObject what,List<GameObject> list)
+    {
+        for (int i = 0; i < list.Count; i++)
+        {
+            if (what == list[i])
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
 }
