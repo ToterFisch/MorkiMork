@@ -403,6 +403,7 @@ GameObject:
   m_Component:
   - component: {fileID: 202163476}
   - component: {fileID: 202163475}
+  - component: {fileID: 202163477}
   m_Layer: 0
   m_Name: Playposition3
   m_TagString: Pos
@@ -471,6 +472,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!50 &202163477
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 202163474}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &227626393
 GameObject:
   m_ObjectHideFlags: 0
@@ -1247,9 +1275,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df528a0b8a9eb1fed9164ea43607888d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  mana: 0
-  life: 0
-  actions: 0
+  mana: 5
+  life: 20
+  actions: 3
   chosen: {fileID: 0}
   Deck:
   - name: Cat
@@ -1393,15 +1421,45 @@ MonoBehaviour:
   - {x: 4, y: -4.5, z: 0}
   - {x: 6.5, y: -4.5, z: 0}
   CardObject: {fileID: 6002454163864392559, guid: 88ea3daad7706a346925d2ef2a0ce725, type: 3}
-  CardsInPlay: []
+  CardsInPlay:
+  - name: 
+    image: {fileID: 0}
+    strength: 0
+    life: 0
+    kind: 
+    effecttext: 
+    onentry: 
+    onattack: 
+    always: 
+    ontrigger: 
+  - name: 
+    image: {fileID: 0}
+    strength: 0
+    life: 0
+    kind: 
+    effecttext: 
+    onentry: 
+    onattack: 
+    always: 
+    ontrigger: 
+  - name: 
+    image: {fileID: 0}
+    strength: 0
+    life: 0
+    kind: 
+    effecttext: 
+    onentry: 
+    onattack: 
+    always: 
+    ontrigger: 
   ObjectsInPlay:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   PositionsInPlay:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1637076469}
+  - {fileID: 1977016530}
+  - {fileID: 202163474}
   drawing: 0
 --- !u!4 &572135352
 Transform:
@@ -3590,6 +3648,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1637076471}
   - component: {fileID: 1637076470}
+  - component: {fileID: 1637076472}
   m_Layer: 0
   m_Name: Playposition1
   m_TagString: Pos
@@ -3627,7 +3686,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -3658,6 +3717,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!50 &1637076472
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1637076469}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &1638120867
 GameObject:
   m_ObjectHideFlags: 0
@@ -4186,6 +4272,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1977016532}
   - component: {fileID: 1977016531}
+  - component: {fileID: 1977016533}
   m_Layer: 0
   m_Name: Playposition2
   m_TagString: Pos
@@ -4254,6 +4341,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!50 &1977016533
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1977016530}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &1980599722
 GameObject:
   m_ObjectHideFlags: 0

@@ -21,7 +21,7 @@ public class Playermanagerscript : MonoBehaviour
     public List<GameObject> HandObjects = new List<GameObject>();
     public Vector3[] Handpositions = new Vector3[6];
     public GameObject CardObject;
-    public Card[] CardsInPlay = new Card[3];
+    public Card[] CardsInPlay = new Card[3]{null,null,null};
     public GameObject[] ObjectsInPlay = new GameObject[3];
     public GameObject[] PositionsInPlay = new GameObject[3];
     public bool drawing;
@@ -72,24 +72,31 @@ public class Playermanagerscript : MonoBehaviour
         if (hit)
         {
 
+            if (hit.transform.CompareTag("Card"))
+            {
+                if (chosen==null){
+                    chosen = hit.transform.gameObject;
+                    chosen.GetComponent<CardScript>().Inspect(true);
+                }
             
-            if (chosen==null){
-                chosen = hit.transform.gameObject;
-                chosen.GetComponent<CardScript>().Inspect(true);
+                else if (hit.transform.gameObject != chosen)
+                {
+                    Debug.Log("penis");
+                    chosen.GetComponent<CardScript>().Inspect(false);
+                    chosen = hit.transform.gameObject;
+                    chosen.GetComponent<CardScript>().Inspect(true);
+                }   
             }
             
-            else if (hit.transform.gameObject != chosen)
-            {
-                Debug.Log("penis");
-                chosen.GetComponent<CardScript>().Inspect(false);
-                chosen = hit.transform.gameObject;
-                chosen.GetComponent<CardScript>().Inspect(true);
-            }   
         }
         else if (chosen != null)
         {
-            chosen.GetComponent<CardScript>().Inspect(false);
-            chosen = null;
+            if (chosen.transform.CompareTag("Card"))
+            {
+                chosen.GetComponent<CardScript>().Inspect(false);
+                chosen = null;
+            }
+            
         }
         
         
@@ -164,16 +171,16 @@ public class Playermanagerscript : MonoBehaviour
             }
         }
     }
-    public bool IsOnHand(GameObject obj)
+    public int IsOnHand(GameObject obj)
     {
         for (int i = 0; i < 6; i++)
         {
             if (HandObjects[i] == obj)
             {
-                return true;
+                return i;
             }
         }
-        return false;
+        return -1;
     }
     public int IsInPlay(GameObject obj)
     {

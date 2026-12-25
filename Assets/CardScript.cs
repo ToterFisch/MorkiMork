@@ -41,6 +41,10 @@ public class CardScript : MonoBehaviour
             this.transform.position = new Vector3(mousepos.x,mousepos.y,this.transform.position.z);
         }
         UpdateUI();
+        if (playedto > -1 && !pickedup)
+        {
+            this.transform.position = player.PositionsInPlay[playedto].transform.position;
+        }
     }
 
 
@@ -66,7 +70,7 @@ public class CardScript : MonoBehaviour
         if (what)
         {
             Debug.Log("askingforhand");
-            if (player.IsOnHand(this.gameObject))
+            if (player.IsOnHand(this.gameObject)>-1 && this.transform.position == player.Handpositions[player.IsOnHand(this.gameObject)])
             {
                 Debug.Log("IsonHand");
                 InspectOnHand(true);                                        
@@ -78,7 +82,7 @@ public class CardScript : MonoBehaviour
         }
         else
         {
-            if (player.IsOnHand(this.gameObject))
+            if (player.IsOnHand(this.gameObject)>-1)
             {
                 InspectOnHand(false);                                        
             }
@@ -94,14 +98,14 @@ public class CardScript : MonoBehaviour
     {
         if (what)
         {
-            if (player.IsOnHand(this.gameObject))
+            if (player.IsOnHand(this.gameObject)>-1)
             {
                 pickedup = true;
             }
         }
         else
         {
-            if (player.IsOnHand(this.gameObject))
+            if (player.IsOnHand(this.gameObject)>-1)
             {
                 if (playedto == -1)
                 {
@@ -121,6 +125,7 @@ public class CardScript : MonoBehaviour
     }
     public void SummonCreature()
     {
+        pickedup = false;
         player.CardsInPlay[playedto] = das;
         player.ObjectsInPlay[playedto] = this.gameObject;
         player.Handcards.Remove(das);
@@ -128,13 +133,14 @@ public class CardScript : MonoBehaviour
         this.transform.position = player.PositionsInPlay[playedto].transform.position;
         player.mana -= das.life;
         player.actions --;
+        
     }
     //if the card is inspected and on hand
     public void InspectOnHand(bool what)
     {
         if (what)
         {
-            Debug.Log("inspecting");
+            //Debug.Log("inspecting");
             StartCoroutine(GoTo(new Vector3(this.transform.position.x,this.transform.position.y+1,this.transform.position.z)));
             player.chosen = this.gameObject;
             
@@ -176,7 +182,7 @@ public class CardScript : MonoBehaviour
         float timer = 0;
         if (player.chosen != this.gameObject){speed = 10;}
         else{speed=5;}
-        Debug.Log("GoTo IsCalled");
+        //Debug.Log("GoTo IsCalled");
         while (transform.position != where)
         {
             this.transform.position = Vector3.MoveTowards(transform.position,where, Time.deltaTime *speed);
@@ -190,11 +196,12 @@ public class CardScript : MonoBehaviour
                 yield break;
             }
         }
-        Debug.Log("outofwhile");
+        //Debug.Log("outofwhile");
         yield break;
     }
     public void OnTriggerEnter2D(Collider2D collision)
     {
+        Debug.Log("colliding");
         Collision(collision.gameObject,true);
     }
     public void OnTriggerExit2D(Collider2D collision)
@@ -203,23 +210,27 @@ public class CardScript : MonoBehaviour
     }
     public void Collision (GameObject hit, bool what)
     {
+        Debug.Log("CollisionCalled");
         if (what)
         {
-            if (hit.transform.CompareTag("Pos"))
+            if (hit.transform.CompareTag("Pos")&&pickedup)
             {
+                Debug.Log("GoingToIf");
+                Debug.Log((das.kind == "Creature").ToString() + (player.actions > 0).ToString() + (player.mana > das.life).ToString() + (player.ObjectsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)] == null).ToString());
                 //remember where to summon creature
-                if (das.kind == "Creature" && player.actions > 0 && player.mana > das.life && player.CardsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)] == null)
+                if (das.kind == "Creature" && player.actions > 0 && player.mana > das.life && player.ObjectsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)]==null)
                 {
+                    Debug.Log("InIf");
                     playedto = System.Array.IndexOf(player.PositionsInPlay,hit);
                 }
             }
         }
         else
         {
-            if (hit.transform.CompareTag("Pos"))
+            if (hit.transform.CompareTag("Pos")&&pickedup)
             {
                 //remember where to summon creature
-                if (das.kind == "Creature" && player.actions > 0 && player.mana > das.life && player.CardsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)] == null)
+                if (das.kind == "Creature" && player.actions > 0 && player.mana > das.life && player.ObjectsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)] == null)
                 {
                     playedto = -1;
                 }
