@@ -24,11 +24,17 @@ public class MichasNetzwerkScript : NetworkBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        
         manager = GameObject.Find("Manager").GetComponent<MainManagerScript>();
         player1live = 10;
         player2live = 10;
         first  = true;
         player = GameObject.Find("Playermanager").GetComponent<Playermanagerscript>();
+        //needed for following logic
+        for (int i = 0; i < 3; i++)
+        {
+            player1cards[i] = player.CardsInPlay[i];
+        }
     }
 
     // Update is called once per frame
@@ -45,7 +51,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
             {
                 which = 1;
             }
-            if (IsClient)
+            else if (IsClient)
             {
                 which = 2;
             }
@@ -67,13 +73,16 @@ public class MichasNetzwerkScript : NetworkBehaviour
     }
     public void PlayedCard(Card played,int where)
     {
-        if (IsClient)
+        if (!IsHost && IsClient)
         {
+            Debug.Log("reallyplaying");
             player1cards[where] = played;
             GameObject obj = Instantiate(player.CardObject,new Vector3(0,7,0), Quaternion.Euler(0,0,0));
             CardScript script = obj.GetComponent<CardScript>();
-            script.GoTo(enemypos[where]);
             script.das = played;
+            Debug.Log("BeforeGoTo");
+            StartCoroutine(script.GoTo(enemypos[where]));      //forgott it was a coroutine
+            Debug.Log("AfterGoTo");
         }
         
     }
@@ -83,12 +92,14 @@ public class MichasNetzwerkScript : NetworkBehaviour
     {
         
         Card newinplay = manager.allcardsdic[name];
-        if (IsClient)
+        if (!IsHost && IsClient)
         {
             Debug.Log("calledrpc");
             if (newinplay.kind == "Creature")
             {
+                Debug.Log("playingcard");
                 PlayedCard(newinplay,where);
+                Debug.Log("playedcard");
             } 
         }
     }

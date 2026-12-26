@@ -179,10 +179,12 @@ public class CardScript : MonoBehaviour
     //moves the card to target position
     public IEnumerator GoTo(Vector3 where)
     {
+        Debug.Log("firstingoto");
         float timer = 0;
-        if (player.chosen != this.gameObject){speed = 10;}
-        else{speed=5;}
-        //Debug.Log("GoTo IsCalled");
+        
+        
+        
+        Debug.Log("GoTo IsCalled");
         while (transform.position != where)
         {
             this.transform.position = Vector3.MoveTowards(transform.position,where, Time.deltaTime *speed);
@@ -196,7 +198,7 @@ public class CardScript : MonoBehaviour
                 yield break;
             }
         }
-        //Debug.Log("outofwhile");
+        Debug.Log("outofwhile");
         yield break;
     }
     public void OnTriggerEnter2D(Collider2D collision)
