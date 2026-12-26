@@ -23,9 +23,12 @@ public class CardScript : MonoBehaviour
     public GameObject touching;
     public bool pickedup;
     public int playedto;
+    public MichasNetzwerkScript netzwerk;
+    //public Ray ray;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        netzwerk = GameObject.Find("Netzwerkmagier").GetComponent<MichasNetzwerkScript>();
         player = GameObject.Find("Playermanager").GetComponent<Playermanagerscript>();
         image = this.gameObject.GetComponent<SpriteRenderer>();
         playedto = -1;
@@ -133,7 +136,7 @@ public class CardScript : MonoBehaviour
         this.transform.position = player.PositionsInPlay[playedto].transform.position;
         player.mana -= das.life;
         player.actions --;
-        
+        netzwerk.SynchronizeCreatures();
     }
     //if the card is inspected and on hand
     public void InspectOnHand(bool what)
@@ -179,12 +182,12 @@ public class CardScript : MonoBehaviour
     //moves the card to target position
     public IEnumerator GoTo(Vector3 where)
     {
-        Debug.Log("firstingoto");
+        //Debug.Log("firstingoto");
         float timer = 0;
         
         
         
-        Debug.Log("GoTo IsCalled");
+        //Debug.Log("GoTo IsCalled");
         while (transform.position != where)
         {
             this.transform.position = Vector3.MoveTowards(transform.position,where, Time.deltaTime *speed);
@@ -198,7 +201,7 @@ public class CardScript : MonoBehaviour
                 yield break;
             }
         }
-        Debug.Log("outofwhile");
+        //Debug.Log("outofwhile");
         yield break;
     }
     public void OnTriggerEnter2D(Collider2D collision)
@@ -215,7 +218,7 @@ public class CardScript : MonoBehaviour
         //Debug.Log("CollisionCalled");
         if (what)
         {
-            if (hit.transform.CompareTag("Pos")&&pickedup)
+            if (hit.transform.CompareTag("Pos")&&pickedup && player.phase == 2)
             {
                 //Debug.Log("GoingToIf");
                 //Debug.Log((das.kind == "Creature").ToString() + (player.actions > 0).ToString() + (player.mana > das.life).ToString() + (player.ObjectsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)] == null).ToString());
@@ -229,7 +232,7 @@ public class CardScript : MonoBehaviour
         }
         else
         {
-            if (hit.transform.CompareTag("Pos")&&pickedup)
+            if (hit.transform.CompareTag("Pos")&&pickedup && player.phase == 2)
             {
                 //remember where to summon creature
                 if (das.kind == "Creature" && player.actions > 0 && player.mana > das.life && player.ObjectsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)] == null)

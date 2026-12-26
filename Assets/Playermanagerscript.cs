@@ -13,6 +13,7 @@ public class Playermanagerscript : MonoBehaviour
     public int mana;
     public int life;
     public int actions;
+    public int phase;
     public GameObject chosen;
     public List<Card> Deck = new List<Card>();
     
@@ -24,37 +25,76 @@ public class Playermanagerscript : MonoBehaviour
     public Card[] CardsInPlay = new Card[3]{null,null,null};
     public GameObject[] ObjectsInPlay = new GameObject[3];
     public GameObject[] PositionsInPlay = new GameObject[3];
+    public GameObject[] ActionStones = new GameObject[3];
+    public GameObject ManaStone;
+    public GameObject ManaDisplay;
     public bool drawing;
+    public MichasNetzwerkScript netzwerk;
     //public Ray ray;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        netzwerk = GameObject.Find("Netzwerkmagier").GetComponent<MichasNetzwerkScript>();
         drawing  = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Handcards.Count < 6)
+        if (phase == 1 || phase == 2)
         {
-            Draw();
+            if (Handcards.Count < 6)
+            {
+                Draw();
+            }
+            //checking for mouse input
+            if (Input.GetMouseButtonDown(0))
+            {
+                if (chosen != null)
+                {
+                    chosen.GetComponent<CardScript>().LeftClicked(true);
+                }
+            }
+            else if (Input.GetMouseButtonUp(0))
+            {
+                if (chosen!= null)
+                {
+                    chosen.GetComponent<CardScript>().LeftClicked(false);
+                }
+            }
+            
         }
+        
         //checking if hovering over something
         WhatsThere();
-        //checking for mouse input
-        if (Input.GetMouseButtonDown(0))
+        CorrectActionStones();
+        DisplayMana();
+        
+    }
+    //to make the stones right
+    public void CorrectActionStones()
+    {
+        foreach(GameObject stone in ActionStones)
         {
-            if (chosen != null)
-            {
-                chosen.GetComponent<CardScript>().LeftClicked(true);
-            }
+            stone.SetActive(false);
         }
-        else if (Input.GetMouseButtonUp(0))
+        for (int i = 0; i < actions; i++)
         {
-            if (chosen!= null)
-            {
-                chosen.GetComponent<CardScript>().LeftClicked(false);
-            }
+            ActionStones[i].SetActive(true);
+        }
+    }
+    public void DisplayMana()
+    {
+        Vector3 firstpos = new Vector3(8.5f,1.2f,0f);
+        foreach (Transform stone in ManaDisplay.transform)
+        {
+            Destroy(stone.gameObject);
+        }
+        for (int i = 0; i < mana; i++)
+        {
+            GameObject newstone = Instantiate (ManaStone,firstpos,ManaDisplay.transform.rotation);
+            newstone.transform.SetParent(ManaDisplay.transform);
+            firstpos = new Vector3(firstpos.x,firstpos.y-0.6f,firstpos.z);
         }
     }
     //casts a ray and sends the corresponding object that its hovered over
