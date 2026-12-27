@@ -8,6 +8,7 @@ using System.Data;
 using Unity.Services.Multiplayer;
 using System.Threading.Tasks;
 using Unity.Netcode;
+using System.Linq;
 public class MichasNetzwerkScript : NetworkBehaviour
 {
     public int gamephase;
@@ -43,6 +44,11 @@ public class MichasNetzwerkScript : NetworkBehaviour
     // Update is called once per frame
     void Update()
     {
+        ISession session = MultiplayerService.Instance.Sessions.Values.FirstOrDefault();
+        if(session != null && session.PlayerCount == 2)
+        {
+            
+        Debug.Log("connected");
         if (first)
         {
             if (IsHost || IsClient)
@@ -82,7 +88,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
 
         
         PhaseManagement();
-        
+        }
     }
     public void PhaseManagement()
     {

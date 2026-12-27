@@ -85,7 +85,7 @@ public class Playermanagerscript : MonoBehaviour
     }
     public void DisplayMana()
     {
-        Vector3 firstpos = new Vector3(8.5f,1.2f,0f);
+        Vector3 firstpos = new Vector3(8.5f,1.2f,-1f);
         foreach (Transform stone in ManaDisplay.transform)
         {
             Destroy(stone.gameObject);

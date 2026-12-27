@@ -341,7 +341,7 @@ Transform:
   m_GameObject: {fileID: 9866792}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.1, y: -3.23, z: 0}
+  m_LocalPosition: {x: -8.16, y: -1.83, z: -1}
   m_LocalScale: {x: 0.276, y: 0.276, z: 0.276}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2899,7 +2899,7 @@ MonoBehaviour:
     LoadSceneTimeOut: 120
     SpawnTimeout: 10
     EnableNetworkLogs: 1
-    NetworkTopology: 1
+    NetworkTopology: 0
     UseCMBService: 0
     AutoSpawnPlayerPrefabClientSide: 0
     NetworkProfilingMetrics: 1
@@ -4421,6 +4421,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1727993362}
   - component: {fileID: 1727993361}
+  - component: {fileID: 1727993365}
   - component: {fileID: 1727993364}
   m_Layer: 0
   m_Name: Manager
@@ -4486,6 +4487,33 @@ MonoBehaviour:
     onattack: 
     always: 
     ontrigger: 
+--- !u!114 &1727993365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1727993360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 3522765195
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 0
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 0
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 0
+  SyncOwnerTransformWhenParented: 0
+  AllowOwnerToParent: 0
 --- !u!1 &1736667481
 GameObject:
   m_ObjectHideFlags: 0
@@ -4978,7 +5006,7 @@ Transform:
   m_GameObject: {fileID: 1796782452}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.12, y: -2.31, z: 0}
+  m_LocalPosition: {x: -8.08, y: -3.03, z: 0}
   m_LocalScale: {x: 0.276, y: 0.276, z: 0.276}
   m_ConstrainProportionsScale: 0
   m_Children: []
