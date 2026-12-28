@@ -24,6 +24,8 @@ public class MichasNetzwerkScript : NetworkBehaviour
     public MainManagerScript manager;
     public Vector3[] enemypos = new Vector3[3];
     public GameObject SkipFightButton;
+    public float timer;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -39,6 +41,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
         {
             player1cards[i] = player.CardsInPlay[i];
         }
+        
     }
 
     // Update is called once per frame
@@ -55,7 +58,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
             {
                 first = false; 
                 uistuff.SetActive(false);
-                gamephase = Random.Range(5,7)%4; //start in one of the fight steps
+                gamephase = 2; //start in one of the fight steps
             }
             
         }
@@ -86,8 +89,16 @@ public class MichasNetzwerkScript : NetworkBehaviour
             }
         }
 
+        if (timer < 1)
+            {
+                timer += Time.deltaTime;
+            }
+            else
+            {
+                timer = 0;
+                PhaseManagement();
+            }
         
-        PhaseManagement();
         }
     }
     public void PhaseManagement()
@@ -112,9 +123,14 @@ public class MichasNetzwerkScript : NetworkBehaviour
     {
         if ( player.phase == 1)
         {
+            Debug.Log("endfightphase");
             gamephase ++;
-            gamephase = gamephase%4;
+            if(gamephase == 5)
+            {
+                gamephase = 1;
+            }
             player.actions = 3;
+            Debug.Log("on"+gamephase);
             SyncPhaseRPC(gamephase);
         }
         
@@ -217,6 +233,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
     [Rpc(SendTo.Everyone)]
     public void SyncPhaseRPC(int phase)
     {
+        Debug.Log(which+"synchgamephase"+gamephase.ToString()+phase.ToString());
         gamephase = phase;
     }
     
