@@ -24,6 +24,7 @@ public class CardScript : MonoBehaviour
     public bool pickedup;
     public int playedto;
     public MichasNetzwerkScript netzwerk;
+    public bool tapped;
     //public Ray ray;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -32,6 +33,7 @@ public class CardScript : MonoBehaviour
         player = GameObject.Find("Playermanager").GetComponent<Playermanagerscript>();
         image = this.gameObject.GetComponent<SpriteRenderer>();
         playedto = -1;
+        tapped = false;
     }
 
     // Update is called once per frame
@@ -105,6 +107,10 @@ public class CardScript : MonoBehaviour
             {
                 pickedup = true;
             }
+            if (player.IsInPlay(this.gameObject) > -1)
+            {
+                TapCreatureForMana();
+            }
         }
         else
         {
@@ -124,6 +130,24 @@ public class CardScript : MonoBehaviour
                 
             }
             
+        }
+    }
+    //gets called to tap a creature to create one mana (specified if i ever implement another reason to tap a creature)
+    public void TapCreatureForMana()
+    {
+        if (!tapped && das.kind == "Creature")
+        {
+            tapped = true;
+            player.mana ++;
+            this.transform.rotation = Quaternion.Euler(0,0,90);
+        }
+    }
+    public void Untap()
+    {
+        if (tapped)
+        {
+            tapped = false;
+            this.transform.rotation = Quaternion.Euler(0,0,0);
         }
     }
     public void SummonCreature()

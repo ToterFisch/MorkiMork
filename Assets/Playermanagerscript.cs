@@ -16,7 +16,7 @@ public class Playermanagerscript : MonoBehaviour
     public int phase;
     public GameObject chosen;
     public List<Card> Deck = new List<Card>();
-    
+    public GameObject trash;
     public GameObject dreck;
     public List<Card> Handcards = new List<Card>();                 //why the hell did i start naming my variables with capital letters
     public List<GameObject> HandObjects = new List<GameObject>();
@@ -95,6 +95,23 @@ public class Playermanagerscript : MonoBehaviour
             GameObject newstone = Instantiate (ManaStone,firstpos,ManaDisplay.transform.rotation);
             newstone.transform.SetParent(ManaDisplay.transform);
             firstpos = new Vector3(firstpos.x,firstpos.y-0.6f,firstpos.z);
+        }
+    }
+    //gets called at the start of the mainphase
+    public void Upkeep()
+    {
+        UntapAllCreatures();
+        //more is gonna follow eventually
+    }
+    public void UntapAllCreatures()
+    {
+        for (int i = 0; i < CardsInPlay.Length; i++)
+        {
+            if (ObjectsInPlay[i] != null)
+            {
+                ObjectsInPlay[i].GetComponent<CardScript>().Untap();
+            }
+            
         }
     }
     //casts a ray and sends the corresponding object that its hovered over

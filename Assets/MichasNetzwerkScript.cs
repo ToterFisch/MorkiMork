@@ -117,6 +117,10 @@ public class MichasNetzwerkScript : NetworkBehaviour
         {
             SkipFightButton.SetActive(true);
         }
+        else
+        {
+            SkipFightButton.SetActive(false);
+        }
         SyncPhaseRPC(gamephase);
     }
     public void EndFightPhase()
@@ -132,6 +136,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
             player.actions = 3;
             Debug.Log("on"+gamephase);
             SyncPhaseRPC(gamephase);
+            player.Upkeep();
         }
         
     }
