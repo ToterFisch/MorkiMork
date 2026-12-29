@@ -103,14 +103,18 @@ public class CardScript : MonoBehaviour
     {
         if (what)
         {
-            if (player.IsOnHand(this.gameObject)>-1)
+            if (player.phase == 2)
             {
-                pickedup = true;
+                if (player.IsOnHand(this.gameObject)>-1)
+                {
+                    pickedup = true;
+                }
+                else if (player.IsInPlay(this.gameObject) > -1)
+                {
+                    TapCreatureForMana();
+                }
             }
-            if (player.IsInPlay(this.gameObject) > -1)
-            {
-                TapCreatureForMana();
-            }
+            
         }
         else
         {
@@ -131,6 +135,57 @@ public class CardScript : MonoBehaviour
             }
             
         }
+    }
+    //when the cards get rightclicked
+    public void RightClicked(bool what)
+    {
+        
+        if (what)
+        {
+            Debug.Log("RigthClicked");
+            if (player.phase == 2)
+            {
+                if (player.IsOnHand(this.gameObject)>-1)
+                {
+                    
+                }
+                else if (player.IsInPlay(this.gameObject) > -1)
+                {
+                    Debug.Log("sacrifice");
+                    Sacrifice();
+                }
+            }
+        }
+    }
+    public void Sacrifice()
+    {
+        Debug.Log("SacrificeCalled");
+        if (!tapped && player.IsInPlay(this.gameObject)>-1 && das.kind == "Creature")
+        {
+            Debug.Log("in1");
+            int po = System.Array.IndexOf(player.ObjectsInPlay,this.gameObject);
+            player.ObjectsInPlay[po] = null;
+            player.CardsInPlay[po] = null;
+            player.intrash.Add(das);
+            Debug.Log("mana"+player.mana);
+            player.mana += das.life+1;
+            Debug.Log("newmana"+player.mana);
+            playedto = -1;
+            StartCoroutine(GoTo(player.trash.transform.position));
+        }
+        else if (tapped && player.IsInPlay(this.gameObject)>-1 && das.kind == "Creature")
+        {
+            Debug.Log("in2");
+            int po = System.Array.IndexOf(player.ObjectsInPlay,this.gameObject);
+            player.ObjectsInPlay[po] = null;
+            player.CardsInPlay[po] = null;
+            player.intrash.Add(das);
+            player.mana += das.life;
+            this.transform.rotation = Quaternion.Euler(0,0,0);
+            playedto = -1;
+            StartCoroutine(GoTo(player.trash.transform.position));
+        }
+        netzwerk.SynchronizeCreatures();
     }
     //gets called to tap a creature to create one mana (specified if i ever implement another reason to tap a creature)
     public void TapCreatureForMana()
@@ -211,7 +266,7 @@ public class CardScript : MonoBehaviour
         
         
         
-        //Debug.Log("GoTo IsCalled");
+        Debug.Log("GoTo IsCalled"+where);
         while (transform.position != where)
         {
             this.transform.position = Vector3.MoveTowards(transform.position,where, Time.deltaTime *speed);

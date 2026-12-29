@@ -17,6 +17,7 @@ public class Playermanagerscript : MonoBehaviour
     public GameObject chosen;
     public List<Card> Deck = new List<Card>();
     public GameObject trash;
+    public List<Card> intrash = new List<Card>();
     public GameObject dreck;
     public List<Card> Handcards = new List<Card>();                 //why the hell did i start naming my variables with capital letters
     public List<GameObject> HandObjects = new List<GameObject>();
@@ -60,6 +61,20 @@ public class Playermanagerscript : MonoBehaviour
                 if (chosen!= null)
                 {
                     chosen.GetComponent<CardScript>().LeftClicked(false);
+                }
+            }
+            if (Input.GetMouseButtonDown(1))
+            {
+                if (chosen != null)
+                {
+                    chosen.GetComponent<CardScript>().RightClicked(true);
+                }
+            }
+            else if (Input.GetMouseButtonUp(1))
+            {
+                if (chosen!= null)
+                {
+                    chosen.GetComponent<CardScript>().RightClicked(false);
                 }
             }
             

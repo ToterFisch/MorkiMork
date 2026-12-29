@@ -17,7 +17,9 @@ public class MichasNetzwerkScript : NetworkBehaviour
     public int player2live;
     public Card[] player1cards = new Card[3];
     public Card[] player2cards = new Card[3];
+    public GameObject[] enemycards = new GameObject[3];
     public GameObject uistuff;
+    
     public bool first;
     public int which;
     public Playermanagerscript player;
@@ -148,9 +150,19 @@ public class MichasNetzwerkScript : NetworkBehaviour
             {
                 if (player.CardsInPlay[i] != player1cards[i])
                 {
-                    //Debug.Log("callingrpc");
-                    HostPlayedRPC(player.CardsInPlay[i].name,i);
-                    player1cards[i] = player.CardsInPlay[i];
+                    if (player.CardsInPlay[i] == null)
+                    {
+                        //Debug.Log("callingrpc");
+                        HostDeletedRPC(i);
+                        player1cards[i] = player.CardsInPlay[i];
+                    }
+                    else
+                    {
+                        //Debug.Log("callingrpc");
+                        HostPlayedRPC(player.CardsInPlay[i].name,i);
+                        player1cards[i] = player.CardsInPlay[i];
+                    }
+                    
                 }
             }
         }
@@ -159,11 +171,21 @@ public class MichasNetzwerkScript : NetworkBehaviour
             for(int i = 0; i < 3; i++)
             {
                 
+                
                 if (player.CardsInPlay[i] != player2cards[i])
                 {
-                    //Debug.Log("callingrpc");
-                    ClientPlayedRPC(player.CardsInPlay[i].name,i);
-                    player2cards[i] = player.CardsInPlay[i];
+                     if (player.CardsInPlay[i] == null)
+                    {
+                        //Debug.Log("callingrpc");
+                        ClientDeletedRPC(i);
+                        player1cards[i] = player.CardsInPlay[i];
+                    }
+                    else
+                    {
+                        //Debug.Log("callingrpc");
+                        ClientPlayedRPC(player.CardsInPlay[i].name,i);
+                        player2cards[i] = player.CardsInPlay[i];
+                    }
                 }
             }
         }
@@ -175,6 +197,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
             //Debug.Log("reallyplaying");
             player1cards[where] = played;
             GameObject obj = Instantiate(player.CardObject,new Vector3(0,7,0), Quaternion.Euler(0,0,0));
+            enemycards[where] = obj;
             CardScript script = obj.GetComponent<CardScript>();
             script.das = played;
             //Debug.Log("BeforeGoTo");
@@ -190,6 +213,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
             //Debug.Log("reallyplaying");
             player2cards[where] = played;
             GameObject obj = Instantiate(player.CardObject,new Vector3(0,7,0), Quaternion.Euler(0,0,0));
+            enemycards[where] = obj;
             CardScript script = obj.GetComponent<CardScript>();
             script.das = played;
             //Debug.Log("BeforeGoTo");
@@ -211,6 +235,28 @@ public class MichasNetzwerkScript : NetworkBehaviour
                 PlayedCardHost(newinplay,where);  //why is this another function??? What did i do here
                 //Debug.Log("playedcard");
             }
+        }
+    }
+    [Rpc(SendTo.Everyone)]
+    public void HostDeletedRPC(int where)
+    {
+        if (!IsHost)
+        {
+            player1cards[where] = null;
+            CardScript script = enemycards[where].GetComponent<CardScript>();
+            StartCoroutine(script.GoTo(new Vector3(0,7,0)));
+            enemycards[where] = null;
+        }
+    }
+    [Rpc(SendTo.Everyone)]
+    public void ClientDeletedRPC(int where)
+    {
+        if (IsHost)
+        {
+            player2cards[where] = null;
+            CardScript script = enemycards[where].GetComponent<CardScript>();
+            StartCoroutine(script.GoTo(new Vector3(0,7,0)));
+            enemycards[where] = null;
         }
     }
     [Rpc(SendTo.Everyone)]
