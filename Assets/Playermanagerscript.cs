@@ -29,6 +29,8 @@ public class Playermanagerscript : MonoBehaviour
     public GameObject[] ActionStones = new GameObject[3];
     public GameObject ManaStone;
     public GameObject ManaDisplay;
+    public GameObject attacking;
+    public GameObject defending;
     public bool drawing;
     public MichasNetzwerkScript netzwerk;
     //public Ray ray;
@@ -84,6 +86,61 @@ public class Playermanagerscript : MonoBehaviour
         WhatsThere();
         CorrectActionStones();
         DisplayMana();
+        
+    }
+    //Handles every possible fighting situation
+    public void Fight()
+    {
+        CardScript attackscript = attacking.GetComponent<CardScript>();
+        if (!DefendersThere())
+        {
+            netzwerk.HitEnemy(attackscript.das.strength);
+        }
+        else if(DefendersThere() && defending != null)
+        {
+            StartCoroutine(Fighting(attacking,defending));
+            netzwerk.TwoCreaturesFighting(attacking,defending);
+        }
+    }
+    //the real fighting betwee two creatures
+    public IEnumerator Fighting(GameObject attacker, GameObject defender)
+    {
+        CardScript attackscript = attacker.GetComponent<CardScript>();
+        CardScript defendscript = defender.GetComponent<CardScript>();
+        yield return new WaitForSeconds(0.5f);
+        attackscript.token.GetComponent<Animator>().SetInteger("stage",2);
+        yield return new WaitForSeconds(0.2f);
+        defendscript.token.GetComponent<Animator>().SetInteger("stage",2);
+        yield return new WaitForSeconds(0.5f);
+        defendscript.damagetaken += attackscript.das.strength;
+        attacking = null;
+        yield return new WaitForSeconds(0.2f);
+        attackscript.damagetaken += defendscript.das.strength;
+        defending = null;
+    }
+    //checks if there is a foe in combat to defend
+    public bool DefendersThere()
+    {
+        for (int i = 0; i<3; i++)
+        {
+            if (IsInCombat(netzwerk.enemycards[i]))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    //checks if a specific creature is in combat
+    public bool IsInCombat(GameObject what)
+    {
+        if (what.transform.CompareTag("Card"))
+        {
+            return what.GetComponent<CardScript>().tapped;
+        }
+        else
+        {
+            return false;
+        }
         
     }
     //to make the stones right

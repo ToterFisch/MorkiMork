@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using Unity.Netcode;
 public class CardScript : MonoBehaviour
 {
+    public int damagetaken;
     public Card das;
     public TMP_Text lifeui;
     public TMP_Text strengthui;
@@ -25,6 +26,9 @@ public class CardScript : MonoBehaviour
     public int playedto;
     public MichasNetzwerkScript netzwerk;
     public bool tapped;
+    public GameObject token;
+    public GameObject attacktoken;
+    public GameObject defendtoken;
     //public Ray ray;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -49,6 +53,11 @@ public class CardScript : MonoBehaviour
         if (playedto > -1 && !pickedup)
         {
             this.transform.position = player.PositionsInPlay[playedto].transform.position;
+        }
+        if (token != null && player.attacking != this.gameObject && player.defending != this.gameObject)
+        {
+            Destroy(token);
+            token = null;
         }
     }
 
@@ -103,7 +112,14 @@ public class CardScript : MonoBehaviour
     {
         if (what)
         {
-            if (player.phase == 2)
+            if (player.phase == 1)
+            {
+                if(player.IsInPlay(this.gameObject) > -1 || netzwerk.IsEnemyCreature(this.gameObject)>-1)
+                {
+                    SelectForCombat();
+                }
+            }
+            else if (player.phase == 2)
             {
                 if (player.IsOnHand(this.gameObject)>-1)
                 {
@@ -147,7 +163,7 @@ public class CardScript : MonoBehaviour
             {
                 if (player.IsOnHand(this.gameObject)>-1)
                 {
-                    
+                    //maybe make it big on screen here? (if yes then later)
                 }
                 else if (player.IsInPlay(this.gameObject) > -1)
                 {
@@ -157,6 +173,26 @@ public class CardScript : MonoBehaviour
             }
         }
     }
+    //called when the card is selected in combat and in play to make it defender or attacker
+    public void SelectForCombat()
+    {
+        if (tapped)
+        {
+            if (player.IsInPlay(this.gameObject)>-1)
+            {
+                player.attacking = this.gameObject;
+                token = Instantiate(attacktoken,this.transform.position,this.transform.rotation);
+                player.Fight();
+            }
+            else if (netzwerk.IsEnemyCreature(this.gameObject)>-1)
+            {
+                player.defending = this.gameObject;
+                token = Instantiate(defendtoken,this.transform.position,this.transform.rotation);
+            }
+        }
+        
+    }
+    
     public void Sacrifice()
     {
         Debug.Log("SacrificeCalled");
@@ -194,9 +230,17 @@ public class CardScript : MonoBehaviour
         {
             tapped = true;
             player.mana ++;
-            this.transform.rotation = Quaternion.Euler(0,0,90);
+            this.transform.rotation = Quaternion.Euler(0,0,-90);
+            netzwerk.TappedCreature(player.IsInPlay(this.gameObject));
         }
     }
+    //when this card is one from the enemy this function gets called via rpc 
+    public void TapEnemyCreature()
+    {
+        tapped = true;
+        this.transform.rotation = Quaternion.Euler(0,0,-90);
+    }
+    //to untap
     public void Untap()
     {
         if (tapped)
@@ -205,6 +249,7 @@ public class CardScript : MonoBehaviour
             this.transform.rotation = Quaternion.Euler(0,0,0);
         }
     }
+    //gets called t summon the card as creature
     public void SummonCreature()
     {
         pickedup = false;

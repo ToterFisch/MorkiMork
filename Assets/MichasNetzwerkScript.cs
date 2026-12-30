@@ -190,6 +190,52 @@ public class MichasNetzwerkScript : NetworkBehaviour
             }
         }
     }
+    public void TwoCreaturesFighting(GameObject attacker,GameObject defender)
+    {
+        if(which == 1)
+        {
+            HostAttackedRPC(player.IsInPlay(attacker),IsEnemyCreature(defender));
+        }
+        if(which == 2)
+        {
+            ClientAttackedRPC(player.IsInPlay(attacker),IsEnemyCreature(defender));
+        }
+    }
+    //gets called when the player taps a creature to synchronize it with the enemy
+    public void TappedCreature(int where)
+    {
+        if(which == 1)
+        {
+            HostTappedRPC(where);
+        }
+        else
+        {
+            ClientTappedRPC(where);
+        }
+    }
+    public int IsEnemyCreature(GameObject what)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            if (enemycards[i] == what)
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+    public void HitEnemy(int damage)
+    {
+        if(which == 1)
+        {
+            player2live -= damage;
+        }
+        else
+        {
+            player1live -= damage;
+        }
+        SendLivesRPC(player1live,player2live);
+    }
     public void PlayedCardHost(Card played,int where)
     {
         if (!IsHost)
@@ -246,6 +292,38 @@ public class MichasNetzwerkScript : NetworkBehaviour
             CardScript script = enemycards[where].GetComponent<CardScript>();
             StartCoroutine(script.GoTo(new Vector3(0,7,0)));
             enemycards[where] = null;
+        }
+    }
+    [Rpc(SendTo.Everyone)]
+    public void HostTappedRPC(int where)
+    {
+        if (!IsHost)
+        {
+            enemycards[where].GetComponent<CardScript>().TapEnemyCreature();
+        }
+    }
+    [Rpc(SendTo.Everyone)]
+    public void HostAttackedRPC(int attacker,int defender)
+    {
+        if (!IsHost)
+        {
+            StartCoroutine(player.Fighting(enemycards[attacker],player.ObjectsInPlay[defender]));
+        }
+    }
+    [Rpc(SendTo.Everyone)]
+    public void ClientTappedRPC(int where)
+    {
+        if (IsHost)
+        {
+            enemycards[where].GetComponent<CardScript>().TapEnemyCreature();
+        }
+    }
+    [Rpc(SendTo.Everyone)]
+    public void ClientAttackedRPC(int attacker,int defender)
+    {
+        if (IsHost)
+        {
+            StartCoroutine(player.Fighting(enemycards[attacker],player.ObjectsInPlay[defender]));
         }
     }
     [Rpc(SendTo.Everyone)]

@@ -517,6 +517,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac199edaf0bff9b4fa2814810665df38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  damagetaken: 0
   das:
     name: Cat
     image: {fileID: -8250661070909203033, guid: 4c80fc4f557b72f7981772f7994d61f7, type: 3}
@@ -540,6 +541,11 @@ MonoBehaviour:
   touching: {fileID: 0}
   pickedup: 0
   playedto: 0
+  netzwerk: {fileID: 0}
+  tapped: 0
+  token: {fileID: 0}
+  attacktoken: {fileID: 4077161868892553584, guid: e572b97f8f9630308ab88b64af4cbbcd, type: 3}
+  defendtoken: {fileID: 7848467313210816350, guid: de5fcd3366a2bb670bb4ddf2ee69dfd9, type: 3}
 --- !u!61 &3127225520150255291
 BoxCollider2D:
   m_ObjectHideFlags: 0
