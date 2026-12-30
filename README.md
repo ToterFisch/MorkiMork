@@ -1,4 +1,6 @@
 This is the prototype of a MtG Arena like card game.
+![morkbild.png](morkbild.png)
+
 
 In the moment you can connect to a friend by creating a session and then joining it by refreshing the list and selecting the right lobby.
 Then every player can play one part of his turn.
