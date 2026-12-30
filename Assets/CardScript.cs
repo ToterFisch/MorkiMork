@@ -178,17 +178,18 @@ public class CardScript : MonoBehaviour
     {
         if (tapped)
         {
-            if (player.IsInPlay(this.gameObject)>-1)
+            if (player.IsInPlay(this.gameObject)>-1 && player.attacking == null && !player.haveattacked.Contains(this.gameObject))
             {
                 player.attacking = this.gameObject;
-                token = Instantiate(attacktoken,this.transform.position,this.transform.rotation);
-                player.Fight();
+                token = Instantiate(attacktoken,new Vector3(this.transform.position.x,this.transform.position.y,-3),this.transform.rotation);
+                player.haveattacked.Add(this.gameObject);
             }
-            else if (netzwerk.IsEnemyCreature(this.gameObject)>-1)
+            else if (netzwerk.IsEnemyCreature(this.gameObject)>-1 && player.defending == null)
             {
                 player.defending = this.gameObject;
-                token = Instantiate(defendtoken,this.transform.position,this.transform.rotation);
+                token = Instantiate(defendtoken,new Vector3(this.transform.position.x,this.transform.position.y,-3),this.transform.rotation);
             }
+            player.Fight();
         }
         
     }
@@ -347,7 +348,7 @@ public class CardScript : MonoBehaviour
                 //Debug.Log("GoingToIf");
                 //Debug.Log((das.kind == "Creature").ToString() + (player.actions > 0).ToString() + (player.mana > das.life).ToString() + (player.ObjectsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)] == null).ToString());
                 //remember where to summon creature
-                if (das.kind == "Creature" && player.actions > 0 && player.mana > das.life && player.ObjectsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)]==null)
+                if (das.kind == "Creature" && player.actions > 0 && player.mana >= das.life && player.ObjectsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)]==null)
                 {
                     Debug.Log("InIf");
                     playedto = System.Array.IndexOf(player.PositionsInPlay,hit);
@@ -359,7 +360,7 @@ public class CardScript : MonoBehaviour
             if (hit.transform.CompareTag("Pos")&&pickedup && player.phase == 2)
             {
                 //remember where to summon creature
-                if (das.kind == "Creature" && player.actions > 0 && player.mana > das.life && player.ObjectsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)] == null)
+                if (das.kind == "Creature" && player.actions > 0 && player.mana >= das.life && player.ObjectsInPlay[System.Array.IndexOf(player.PositionsInPlay,hit)] == null)
                 {
                     playedto = -1;
                 }

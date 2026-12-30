@@ -26,6 +26,8 @@ public class MichasNetzwerkScript : NetworkBehaviour
     public MainManagerScript manager;
     public Vector3[] enemypos = new Vector3[3];
     public GameObject SkipFightButton;
+    public GameObject SkipMainButton;
+    public GameObject MakeManaButton;
     public float timer;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -60,7 +62,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
             {
                 first = false; 
                 uistuff.SetActive(false);
-                gamephase = 2; //start in one of the fight steps
+                gamephase = 1; //start in one of the fight steps
             }
             
         }
@@ -98,16 +100,23 @@ public class MichasNetzwerkScript : NetworkBehaviour
             else
             {
                 timer = 0;
-                PhaseManagement();
+                
             }
         
         }
+        if(player.phase == 1)
+        {
+            SkipFightButton.SetActive(true);
+        }
     }
-    public void PhaseManagement()
+    public void EndMainPhase()
     {
-        if (player.actions == 0 && player.phase == 2)
+        if (player.phase == 2)
         {
             player.mana = 0;
+            player.actions = 0;
+            SkipMainButton.SetActive(false);
+            MakeManaButton.SetActive(false);
             gamephase ++;
             //dont think i can do %4 here because then it could become 0
             if(gamephase == 5)
@@ -115,20 +124,15 @@ public class MichasNetzwerkScript : NetworkBehaviour
                 gamephase = 1;
             }
         }
-        if (player.phase == 1)
-        {
-            SkipFightButton.SetActive(true);
-        }
-        else
-        {
-            SkipFightButton.SetActive(false);
-        }
         SyncPhaseRPC(gamephase);
     }
     public void EndFightPhase()
     {
         if ( player.phase == 1)
         {
+            player.defending = null;
+            player.attacking = null;
+            player.haveattacked.Clear();
             Debug.Log("endfightphase");
             gamephase ++;
             if(gamephase == 5)
@@ -139,8 +143,10 @@ public class MichasNetzwerkScript : NetworkBehaviour
             Debug.Log("on"+gamephase);
             SyncPhaseRPC(gamephase);
             player.Upkeep();
+            SkipFightButton.SetActive(false);
+            SkipMainButton.SetActive(true);
+            MakeManaButton.SetActive(true);
         }
-        
     }
     public void SynchronizeCreatures()
     {
@@ -234,6 +240,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
         {
             player1live -= damage;
         }
+        attacking = null;
         SendLivesRPC(player1live,player2live);
     }
     public void PlayedCardHost(Card played,int where)

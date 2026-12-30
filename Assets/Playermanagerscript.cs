@@ -33,6 +33,7 @@ public class Playermanagerscript : MonoBehaviour
     public GameObject defending;
     public bool drawing;
     public MichasNetzwerkScript netzwerk;
+    public List<GameObject> haveattacked = new List<GameObject>();
     //public Ray ray;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -117,6 +118,14 @@ public class Playermanagerscript : MonoBehaviour
         yield return new WaitForSeconds(0.2f);
         attackscript.damagetaken += defendscript.das.strength;
         defending = null;
+    }
+    public void MakeMana()
+    {
+        if(phase == 2)
+        {
+            mana++;
+            actions--;
+        }
     }
     //checks if there is a foe in combat to defend
     public bool DefendersThere()
