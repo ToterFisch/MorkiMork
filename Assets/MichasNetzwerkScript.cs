@@ -11,6 +11,7 @@ using Unity.Netcode;
 using System.Linq;
 public class MichasNetzwerkScript : NetworkBehaviour
 {
+    public Sprite[] dice = new Sprite[20];
     public int gamephase;
     //1=fightphase;2=mainphase;3=fightphase2;4=mainphase2
     public int player1live;
@@ -29,7 +30,8 @@ public class MichasNetzwerkScript : NetworkBehaviour
     public GameObject SkipMainButton;
     public GameObject MakeManaButton;
     public float timer;
-    
+    public GameObject playerdice;
+    public GameObject enemydice;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -63,6 +65,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
                 first = false; 
                 uistuff.SetActive(false);
                 gamephase = 1; //start in one of the fight steps
+                SendLivesRPC(player1live,player2live);
             }
             
         }
@@ -223,7 +226,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
     {
         for (int i = 0; i < 3; i++)
         {
-            if (enemycards[i] == what)
+            if (enemycards[i] != null && enemycards[i] == what)
             {
                 return i;
             }
@@ -240,7 +243,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
         {
             player1live -= damage;
         }
-        attacking = null;
+        player.attacking = null;
         SendLivesRPC(player1live,player2live);
     }
     public void PlayedCardHost(Card played,int where)
@@ -365,6 +368,17 @@ public class MichasNetzwerkScript : NetworkBehaviour
     {
         this.player1live = player1;
         this.player2live = player2;
+        if (IsHost)
+        {
+            enemydice.GetComponent<SpriteRenderer>().sprite = dice[player2live-1];
+            playerdice.GetComponent<SpriteRenderer>().sprite = dice[player1live-1];
+        }
+        else
+        {
+            enemydice.GetComponent<SpriteRenderer>().sprite = dice[player1live-1];
+            playerdice.GetComponent<SpriteRenderer>().sprite = dice[player2live-1];
+        }
+        
     }
     [Rpc(SendTo.Everyone)]
     public void SyncPhaseRPC(int phase)

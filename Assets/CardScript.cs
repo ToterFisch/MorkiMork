@@ -297,7 +297,7 @@ public class CardScript : MonoBehaviour
     //updates the ui technically only necessary once
     public void UpdateUI()
     {
-        lifeui.text = das.life.ToString();
+        lifeui.text = (das.life-damagetaken).ToString();
         strengthui.text = das.strength.ToString();
         nameui.text = das.name;
         effectui.text = das.effecttext;

@@ -142,6 +142,7 @@ public class Playermanagerscript : MonoBehaviour
     //checks if a specific creature is in combat
     public bool IsInCombat(GameObject what)
     {
+        if(what != null){
         if (what.transform.CompareTag("Card"))
         {
             return what.GetComponent<CardScript>().tapped;
@@ -150,7 +151,11 @@ public class Playermanagerscript : MonoBehaviour
         {
             return false;
         }
-        
+        }
+        else
+        {
+            return false;
+        }
     }
     //to make the stones right
     public void CorrectActionStones()
