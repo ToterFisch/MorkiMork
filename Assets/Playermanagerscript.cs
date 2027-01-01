@@ -119,6 +119,7 @@ public class Playermanagerscript : MonoBehaviour
         attackscript.damagetaken += defendscript.das.strength;
         defending = null;
     }
+    
     public void MakeMana()
     {
         if(phase == 2)
@@ -250,12 +251,13 @@ public class Playermanagerscript : MonoBehaviour
         
         if (Deck.Count > 0)
         {
-            
+            Debug.Log("drawing");
             GameObject newcard = Instantiate(CardObject,dreck.transform.position,dreck.transform.rotation);
             Debug.Log("CallingGoTo"+newcard.GetComponent<CardScript>());
             CardScript script =newcard.GetComponent<CardScript>();
-            Handcards.Add(Deck[Deck.Count-1]);
-            script.das = Deck[Deck.Count-1];
+            
+            script.das = new Card(Deck[Deck.Count-1].name, Deck[Deck.Count-1].image, Deck[Deck.Count-1].strength, Deck[Deck.Count-1].life, Deck[Deck.Count-1].effecttext, Deck[Deck.Count-1].onentry, Deck[Deck.Count-1].onattack, Deck[Deck.Count-1].always, Deck[Deck.Count-1].ontrigger, Deck[Deck.Count-1].kind);
+            Handcards.Add(script.das);
             Deck.Remove(Deck[Deck.Count-1]);
             HandObjects.Add(newcard);
            
@@ -263,9 +265,30 @@ public class Playermanagerscript : MonoBehaviour
         }
         else
         {
-            //will follow soon
+            /*Debug.Log("shuffling");
+            Deck = intrash;
+            intrash.Clear();
+            Shuffle();*/
         }
         
+    }
+    public void Shuffle()
+    {
+        Debug.Log("InShuffle");
+
+        List<Card> mem = new List<Card>(Deck);
+        Deck.Clear();
+        int huhu = mem.Count;
+        Debug.Log(huhu);
+        Debug.Log(mem);
+        for(int i = 0; i < huhu; i++)
+        {
+            
+            int pos = Random.Range(0,mem.Count);
+            Debug.Log("inforwithpos"+pos+mem[pos]);
+            Deck.Add(mem[pos]);
+            mem.Remove(mem[pos]);
+        }
     }
     /*public IEnumerator WaitAfterDraw(GameObject card)             stupid idea why am i so stupid
     {

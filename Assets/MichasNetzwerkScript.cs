@@ -11,6 +11,8 @@ using Unity.Netcode;
 using System.Linq;
 public class MichasNetzwerkScript : NetworkBehaviour
 {
+    public GameObject onewonui;
+    public GameObject twowonui;
     public Sprite[] dice = new Sprite[20];
     public int gamephase;
     //1=fightphase;2=mainphase;3=fightphase2;4=mainphase2
@@ -66,6 +68,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
                 uistuff.SetActive(false);
                 gamephase = 1; //start in one of the fight steps
                 SendLivesRPC(player1live,player2live);
+                player.Shuffle();
             }
             
         }
@@ -82,6 +85,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
             {
                 player.phase = gamephase;
             }
+           
         }
         else
         {
@@ -94,6 +98,7 @@ public class MichasNetzwerkScript : NetworkBehaviour
             {
                 player.phase = gamephase+2;
             }
+           
         }
 
         if (timer < 1)
@@ -110,6 +115,18 @@ public class MichasNetzwerkScript : NetworkBehaviour
         if(player.phase == 1)
         {
             SkipFightButton.SetActive(true);
+        }
+    }
+    //if either side has won
+    public void EndGame()
+    {
+        if(player1live == 0)
+        {
+            twowonui.SetActive(true);
+        }
+        else if (player2live == 0)
+        {
+            onewonui.SetActive(true);
         }
     }
     public void EndMainPhase()

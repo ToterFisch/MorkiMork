@@ -59,6 +59,10 @@ public class CardScript : MonoBehaviour
             Destroy(token);
             token = null;
         }
+        if(das.life == 0)
+        {
+            CreatureDie();
+        }
     }
 
 
@@ -328,6 +332,16 @@ public class CardScript : MonoBehaviour
         }
         //Debug.Log("outofwhile");
         yield break;
+    }
+    public void CreatureDie()
+    {
+        if(das.life >= 0)
+        {
+            player.HandObjects.Remove(this.gameObject);
+            player.Handcards.Remove(das);
+            player.intrash.Add(das);
+            GoTo(player.trash.transform.position);
+        }
     }
     public void OnTriggerEnter2D(Collider2D collision)
     {
