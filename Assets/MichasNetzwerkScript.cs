@@ -239,6 +239,17 @@ public class MichasNetzwerkScript : NetworkBehaviour
             ClientTappedRPC(where);
         }
     }
+    public void UntappedCreature(int where)
+    {
+        if(which == 1)
+        {
+            HostUntappedRPC(where);
+        }
+        else
+        {
+            ClientUntappedRPC(where);
+        }
+    }
     public int IsEnemyCreature(GameObject what)
     {
         for (int i = 0; i < 3; i++)
@@ -330,6 +341,14 @@ public class MichasNetzwerkScript : NetworkBehaviour
         }
     }
     [Rpc(SendTo.Everyone)]
+    public void HostUntappedRPC(int where)
+    {
+        if (!IsHost)
+        {
+            enemycards[where].GetComponent<CardScript>().Untap();
+        }
+    }
+    [Rpc(SendTo.Everyone)]
     public void HostAttackedRPC(int attacker,int defender)
     {
         if (!IsHost)
@@ -343,6 +362,14 @@ public class MichasNetzwerkScript : NetworkBehaviour
         if (IsHost)
         {
             enemycards[where].GetComponent<CardScript>().TapEnemyCreature();
+        }
+    }
+    [Rpc(SendTo.Everyone)]
+    public void ClientUntappedRPC(int where)
+    {
+        if (IsHost)
+        {
+            enemycards[where].GetComponent<CardScript>().Untap();
         }
     }
     [Rpc(SendTo.Everyone)]

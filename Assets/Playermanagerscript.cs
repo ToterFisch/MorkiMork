@@ -106,9 +106,13 @@ public class Playermanagerscript : MonoBehaviour
     //the real fighting betwee two creatures
     public IEnumerator Fighting(GameObject attacker, GameObject defender)
     {
+        attacking = attacker;
+        defending = defender;
+        yield return new WaitForSeconds(0.5f);
         CardScript attackscript = attacker.GetComponent<CardScript>();
         CardScript defendscript = defender.GetComponent<CardScript>();
-        yield return new WaitForSeconds(0.5f);
+        attackscript.token = attackscript.attacktoken;
+        defendscript.token = defendscript.defendtoken;
         attackscript.token.GetComponent<Animator>().SetInteger("stage",2);
         yield return new WaitForSeconds(0.2f);
         defendscript.token.GetComponent<Animator>().SetInteger("stage",2);
@@ -197,6 +201,7 @@ public class Playermanagerscript : MonoBehaviour
             if (ObjectsInPlay[i] != null)
             {
                 ObjectsInPlay[i].GetComponent<CardScript>().Untap();
+                netzwerk.UntappedCreature(i);
             }
             
         }

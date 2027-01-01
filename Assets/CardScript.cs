@@ -59,9 +59,17 @@ public class CardScript : MonoBehaviour
             Destroy(token);
             token = null;
         }
-        if(das.life == 0)
+        
+        if(das.life-damagetaken <= 0 && player.IsInPlay(this.gameObject)>-1)
         {
+            Debug.Log("doesthiswork");
             CreatureDie();
+        }
+        else if(das.life-damagetaken <= 0 && netzwerk.IsEnemyCreature(this.gameObject) > -1)
+        {
+            StartCoroutine(GoTo(new Vector3(0,7,0)));
+            this.transform.rotation = Quaternion.Euler(0,0,0);
+            netzwerk.enemycards[netzwerk.IsEnemyCreature(this.gameObject)] = null;
         }
     }
 
@@ -302,6 +310,7 @@ public class CardScript : MonoBehaviour
     public void UpdateUI()
     {
         lifeui.text = (das.life-damagetaken).ToString();
+        Debug.Log(das.life.ToString()+damagetaken.ToString());
         strengthui.text = das.strength.ToString();
         nameui.text = das.name;
         effectui.text = das.effecttext;
@@ -335,13 +344,22 @@ public class CardScript : MonoBehaviour
     }
     public void CreatureDie()
     {
-        if(das.life >= 0)
+        Debug.Log("creaturediecalled");
+        if(das.life-damagetaken <= 0)
         {
-            player.HandObjects.Remove(this.gameObject);
-            player.Handcards.Remove(das);
+            Debug.Log("doingstuff");
+            player.ObjectsInPlay[System.Array.IndexOf(player.ObjectsInPlay,this.gameObject)]=null;
+            player.CardsInPlay[System.Array.IndexOf(player.CardsInPlay,das)]=null;
             player.intrash.Add(das);
-            GoTo(player.trash.transform.position);
+            playedto = -1;
+            this.transform.rotation = Quaternion.Euler(0,0,0);
+            StartCoroutine(GoTo(player.trash.transform.position));
         }
+        else
+        {
+            Debug.Log("somethingdontwork");
+        }
+        Debug.Log("EndOfCreatureDie");
     }
     public void OnTriggerEnter2D(Collider2D collision)
     {
