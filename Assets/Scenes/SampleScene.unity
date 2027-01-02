@@ -2224,8 +2224,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df528a0b8a9eb1fed9164ea43607888d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  mana: 5
-  life: 20
+  mana: 0
+  life: 10
   actions: 3
   phase: 0
   chosen: {fileID: 0}

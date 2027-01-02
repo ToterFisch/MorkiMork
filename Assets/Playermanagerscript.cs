@@ -111,8 +111,11 @@ public class Playermanagerscript : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         CardScript attackscript = attacker.GetComponent<CardScript>();
         CardScript defendscript = defender.GetComponent<CardScript>();
-        attackscript.token = attackscript.attacktoken;
-        defendscript.token = defendscript.defendtoken;
+        if(attackscript.token == null && defendscript.token == null)
+        {
+            attackscript.token = Instantiate(attackscript.attacktoken,new Vector3(attacker.transform.position.x,attacker.transform.position.y,-3),attacker.transform.rotation);
+            defendscript.token = Instantiate(defendscript.defendtoken,new Vector3(defender.transform.position.x,defender.transform.position.y,-3),defender.transform.rotation);  
+        }
         attackscript.token.GetComponent<Animator>().SetInteger("stage",2);
         yield return new WaitForSeconds(0.2f);
         defendscript.token.GetComponent<Animator>().SetInteger("stage",2);
