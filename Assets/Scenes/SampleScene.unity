@@ -2270,162 +2270,102 @@ MonoBehaviour:
     onattack: 
     always: 
     ontrigger: 
-  - name: Cat
+  - name: Deer
     image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
+    strength: 3
+    life: 3
     kind: Creature
-    effecttext: When it dies it returns
+    effecttext: 
     onentry: 
     onattack: 
     always: 
     ontrigger: 
-  - name: Cat
+  - name: Deer
     image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
+    strength: 3
+    life: 3
     kind: Creature
-    effecttext: When it dies it returns
+    effecttext: 
     onentry: 
     onattack: 
     always: 
     ontrigger: 
-  - name: Cat
+  - name: Deer
     image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
+    strength: 3
+    life: 3
     kind: Creature
-    effecttext: When it dies it returns
+    effecttext: 
     onentry: 
     onattack: 
     always: 
     ontrigger: 
-  - name: Cat
+  - name: Deer
     image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
+    strength: 3
+    life: 3
     kind: Creature
-    effecttext: When it dies it returns
+    effecttext: 
     onentry: 
     onattack: 
     always: 
     ontrigger: 
-  - name: Cat
+  - name: Dog
     image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
+    strength: 2
+    life: 2
     kind: Creature
-    effecttext: When it dies it returns
+    effecttext: 
     onentry: 
     onattack: 
     always: 
     ontrigger: 
-  - name: Cat
+  - name: Dog
     image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
+    strength: 2
+    life: 2
     kind: Creature
-    effecttext: When it dies it returns
+    effecttext: 
     onentry: 
     onattack: 
     always: 
     ontrigger: 
-  - name: Cat
+  - name: Dog
     image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
+    strength: 2
+    life: 2
     kind: Creature
-    effecttext: When it dies it returns
+    effecttext: 
     onentry: 
     onattack: 
     always: 
     ontrigger: 
-  - name: Cat
+  - name: Bear
     image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
+    strength: 6
+    life: 6
     kind: Creature
-    effecttext: When it dies it returns
+    effecttext: 
     onentry: 
     onattack: 
     always: 
     ontrigger: 
-  - name: Cat
+  - name: Bear
     image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
+    strength: 6
+    life: 6
     kind: Creature
-    effecttext: When it dies it returns
+    effecttext: 
     onentry: 
     onattack: 
     always: 
     ontrigger: 
-  - name: Cat
+  - name: Bear
     image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
+    strength: 6
+    life: 6
     kind: Creature
-    effecttext: When it dies it returns
-    onentry: 
-    onattack: 
-    always: 
-    ontrigger: 
-  - name: Cat
-    image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
-    kind: Creature
-    effecttext: When it dies it returns
-    onentry: 
-    onattack: 
-    always: 
-    ontrigger: 
-  - name: Cat
-    image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
-    kind: Creature
-    effecttext: When it dies it returns
-    onentry: 
-    onattack: 
-    always: 
-    ontrigger: 
-  - name: Cat
-    image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
-    kind: Creature
-    effecttext: When it dies it returns
-    onentry: 
-    onattack: 
-    always: 
-    ontrigger: 
-  - name: Cat
-    image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
-    kind: Creature
-    effecttext: When it dies it returns
-    onentry: 
-    onattack: 
-    always: 
-    ontrigger: 
-  - name: Cat
-    image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
-    kind: Creature
-    effecttext: When it dies it returns
-    onentry: 
-    onattack: 
-    always: 
-    ontrigger: 
-  - name: Cat
-    image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
-    strength: 1
-    life: 1
-    kind: Creature
-    effecttext: When it dies it returns
+    effecttext: 
     onentry: 
     onattack: 
     always: 
@@ -5948,7 +5888,37 @@ MonoBehaviour:
     strength: 1
     life: 1
     kind: Creature
-    effecttext: When it dies it returns
+    effecttext: 
+    onentry: 
+    onattack: 
+    always: 
+    ontrigger: 
+  - name: Dog
+    image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
+    strength: 2
+    life: 2
+    kind: Creature
+    effecttext: 
+    onentry: 
+    onattack: 
+    always: 
+    ontrigger: 
+  - name: Bear
+    image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
+    strength: 6
+    life: 6
+    kind: Creature
+    effecttext: 
+    onentry: 
+    onattack: 
+    always: 
+    ontrigger: 
+  - name: Deer
+    image: {fileID: -5400047895683265220, guid: 28143fb9b22615aff940d90f4797aa60, type: 3}
+    strength: 3
+    life: 3
+    kind: Creature
+    effecttext: 
     onentry: 
     onattack: 
     always: 
